@@ -6,3 +6,5 @@
 **/.flutter-plugins*
 **/.packages
 work/
+**/test/src/
+**/test/_verify/
