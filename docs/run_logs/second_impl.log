@@ -1,0 +1,55 @@
+﻿### second implementation: flutter analyze --fatal-infos
+flutter : Flutter assets will be downloaded from https://storage.googleapis.com. Make sure you trust this source!
+At line:1 char:462
++ ... --fatal-infos`n"; $log += (flutter analyze --fatal-infos 2>&1 | Out-S ...
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Flutter assets ...st this source!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Analyzing alt...                                                
+No issues found! (ran in 3.1s)
+
+### second implementation: flutter test (baseline 9 + cases 24 = 33)
+flutter : Flutter assets will be downloaded from https://storage.googleapis.com. Make sure you trust this source!
+At line:1 char:605
++ ... t (baseline 9 + cases 24 = 33)`n"; $log += (flutter test 2>&1 | Out-S ...
++                                                 ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Flutter assets ...st this source!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+00:00 +0: loading C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart
+00:00 +0: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +1: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +2: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +3: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +4: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +5: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +6: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +7: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +8: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +9: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +10: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +11: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +12: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +13: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +14: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +15: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +16: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +17: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +18: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +19: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +20: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +21: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +22: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +23: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +24: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +25: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +26: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +27: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +28: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +29: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/_verify/widget_test.dart: History tab filters by exact tag via chips
+00:02 +30: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/_verify/widget_test.dart: History tab filters by exact tag via chips
+00:03 +31: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/_verify/widget_test.dart: Undo button removes the last logged check-in and disables
+00:03 +32: C:/Users/w/clawhunt/products/flutter_inspection/work/alt/test/_verify/widget_test.dart: Logging and undo work with a non-empty seeded store
+00:03 +33: All tests passed!
+

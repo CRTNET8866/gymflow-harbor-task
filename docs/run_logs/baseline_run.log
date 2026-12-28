@@ -1,0 +1,31 @@
+﻿### baseline flutter analyze --fatal-infos
+flutter : Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+At line:1 char:299
++ ... n "$work\baseline"; $out = flutter analyze --fatal-infos 2>&1 | Out-S ...
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Flutter assets ...st this source!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Analyzing baseline...                                           
+No issues found! (ran in 2.8s)
+
+### baseline flutter test (9 baseline tests)
+flutter : Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+At line:1 char:415
++ ... utter analyze --fatal-infos`n$out"; $out2 = flutter test 2>&1 | Out-S ...
++                                                 ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Flutter assets ...st this source!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+00:00 +0: loading C:/Users/w/clawhunt/products/flutter_inspection/work/baseline/test/home_screen_test.dart
+00:00 +0: C:/Users/w/clawhunt/products/flutter_inspection/work/baseline/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +1: C:/Users/w/clawhunt/products/flutter_inspection/work/baseline/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +2: C:/Users/w/clawhunt/products/flutter_inspection/work/baseline/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +3: C:/Users/w/clawhunt/products/flutter_inspection/work/baseline/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +4: C:/Users/w/clawhunt/products/flutter_inspection/work/baseline/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +5: C:/Users/w/clawhunt/products/flutter_inspection/work/baseline/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +6: C:/Users/w/clawhunt/products/flutter_inspection/work/baseline/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:00 +7: C:/Users/w/clawhunt/products/flutter_inspection/work/baseline/test/home_screen_test.dart: HomeScreen lists seeded check-ins in the History tab
+00:01 +8: C:/Users/w/clawhunt/products/flutter_inspection/work/baseline/test/home_screen_test.dart: Logging a new check-in updates the total
+00:01 +9: All tests passed!
+

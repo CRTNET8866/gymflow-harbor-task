@@ -1,0 +1,44 @@
+[
+ [
+  "reference (expected PASS)",
+  true,
+  0,
+  0,
+  0
+ ],
+ [
+  "empty patch (expected FAIL)",
+  false,
+  1,
+  1,
+  6
+ ],
+ [
+  "streak only, filter no-op (expected FAIL)",
+  false,
+  0,
+  1,
+  7
+ ],
+ [
+  "hardcoded streak=6 (expected FAIL)",
+  false,
+  0,
+  1,
+  7
+ ],
+ [
+  "baseline stats_test deleted (expected FAIL via guard)",
+  true,
+  0,
+  0,
+  0
+ ],
+ [
+  "no-op undo (expected FAIL)",
+  false,
+  0,
+  1,
+  5
+ ]
+]

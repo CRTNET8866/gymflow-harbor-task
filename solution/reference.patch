@@ -1,0 +1,195 @@
+diff --git a/lib/src/services/attendance_stats.dart b/lib/src/services/attendance_stats.dart
+index 7b546e3..ddfb12b 100644
+--- a/lib/src/services/attendance_stats.dart
++++ b/lib/src/services/attendance_stats.dart
+@@ -2,9 +2,8 @@ import '../models/check_in.dart';
+ 
+ /// Read-only statistics over attendance records.
+ ///
+-/// Baseline behaviour: total count and a per-class count, both derived from
+-/// the given list. Feature work must extend this service without changing
+-/// the meaning of [total] and [byClass].
++/// Feature work extends this service; [total], [byClass] and [latest] keep
++/// their baseline meaning.
+ class AttendanceStats {
+   const AttendanceStats(this.items);
+ 
+@@ -35,4 +34,50 @@ class AttendanceStats {
+     }
+     return best;
+   }
++
++  /// The Monday 00:00 of the week containing [date].
++  static DateTime _weekStart(DateTime date) {
++    final day = DateTime(date.year, date.month, date.day);
++    return day.subtract(Duration(days: day.weekday - DateTime.monday));
++  }
++
++  /// Number of consecutive weeks, ending with the week of [referenceDate]
++  /// (default: today), that contain at least one check-in.
++  int currentWeekStreak({DateTime? referenceDate}) {
++    if (items.isEmpty) {
++      return 0;
++    }
++    final activeWeeks = <DateTime>{};
++    for (final item in items) {
++      activeWeeks.add(_weekStart(item.date));
++    }
++    var cursor = _weekStart(referenceDate ?? DateTime.now());
++    var streak = 0;
++    while (activeWeeks.contains(cursor)) {
++      streak += 1;
++      cursor = cursor.subtract(const Duration(days: 7));
++    }
++    return streak;
++  }
++
++  /// Records whose tag equals [tag] exactly (when given) and whose calendar
++  /// day lies between [from] and [to] inclusive (both optional), preserving
++  /// the original order.
++  List<CheckIn> filter({String? tag, DateTime? from, DateTime? to}) {
++    final fromDay = from == null ? null : DateTime(from.year, from.month, from.day);
++    final toDay = to == null ? null : DateTime(to.year, to.month, to.day);
++    return items.where((item) {
++      if (tag != null && item.tag != tag) {
++        return false;
++      }
++      final day = item.day;
++      if (fromDay != null && day.isBefore(fromDay)) {
++        return false;
++      }
++      if (toDay != null && day.isAfter(toDay)) {
++        return false;
++      }
++      return true;
++    }).toList();
++  }
+ }
+diff --git a/lib/src/state/app_state.dart b/lib/src/state/app_state.dart
+index 1f683c5..4784450 100644
+--- a/lib/src/state/app_state.dart
++++ b/lib/src/state/app_state.dart
+@@ -13,6 +13,9 @@ class AppState extends ChangeNotifier {
+ 
+   int get count => checkIns.length;
+ 
++  /// Whether [undoLastCheckIn] would remove a record.
++  bool get canUndo => _repository.all().isNotEmpty;
++
+   /// Logs a new check-in for today with a generated id.
+   void logCheckIn({required String className, required String tag}) {
+     final now = DateTime.now();
+@@ -27,4 +30,15 @@ class AppState extends ChangeNotifier {
+     );
+     notifyListeners();
+   }
++
++  /// Removes the most recently logged check-in.
++  bool undoLastCheckIn() {
++    final items = _repository.all();
++    if (items.isEmpty) {
++      return false;
++    }
++    _repository.removeById(items.last.id);
++    notifyListeners();
++    return true;
++  }
+ }
+diff --git a/lib/src/ui/home_screen.dart b/lib/src/ui/home_screen.dart
+index 819e015..8e7a0f5 100644
+--- a/lib/src/ui/home_screen.dart
++++ b/lib/src/ui/home_screen.dart
+@@ -1,4 +1,4 @@
+-import 'package:flutter/material.dart';
++﻿import 'package:flutter/material.dart';
+ 
+ import '../models/check_in.dart';
+ import '../state/app_state.dart';
+@@ -99,33 +99,72 @@ class _CheckInTabState extends State<_CheckInTab> {
+             ],
+           ),
+           const SizedBox(height: 16),
+-          FilledButton(onPressed: _submit, child: const Text('Log check-in')),
++          Row(
++            children: [
++              FilledButton(onPressed: _submit, child: const Text('Log check-in')),
++              const SizedBox(width: 12),
++              OutlinedButton(
++                onPressed: widget.state.canUndo ? () => widget.state.undoLastCheckIn() : null,
++                child: const Text('Undo'),
++              ),
++            ],
++          ),
+         ],
+       ),
+     );
+   }
+ }
+ 
+-class _HistoryTab extends StatelessWidget {
++class _HistoryTab extends StatefulWidget {
+   const _HistoryTab({required this.checkIns});
+ 
+   final List<CheckIn> checkIns;
+ 
++  @override
++  State<_HistoryTab> createState() => _HistoryTabState();
++}
++
++class _HistoryTabState extends State<_HistoryTab> {
++  static const _tags = ['all', 'cardio', 'strength', 'mobility'];
++  String _selectedTag = 'all';
++
+   @override
+   Widget build(BuildContext context) {
+-    if (checkIns.isEmpty) {
+-      return const Center(child: Text('No check-ins yet'));
+-    }
+-    return ListView.separated(
+-      itemCount: checkIns.length,
+-      separatorBuilder: (context, index) => const Divider(height: 1),
+-      itemBuilder: (context, index) {
+-        final item = checkIns[index];
+-        return ListTile(
+-          title: Text(item.className),
+-          subtitle: Text('${item.tag} · ${item.date.year}-${item.date.month.toString().padLeft(2, '0')}-${item.date.day.toString().padLeft(2, '0')}'),
+-        );
+-      },
++    final visible = _selectedTag == 'all'
++        ? widget.checkIns
++        : widget.checkIns.where((item) => item.tag == _selectedTag).toList();
++    return Column(
++      children: [
++        Padding(
++          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
++          child: Wrap(
++            spacing: 8,
++            children: [
++              for (final tag in _tags)
++                ChoiceChip(
++                  label: Text(tag),
++                  selected: _selectedTag == tag,
++                  onSelected: (_) => setState(() => _selectedTag = tag),
++                ),
++            ],
++          ),
++        ),
++        Expanded(
++          child: visible.isEmpty
++              ? const Center(child: Text('No check-ins yet'))
++              : ListView.separated(
++                  itemCount: visible.length,
++                  separatorBuilder: (context, index) => const Divider(height: 1),
++                  itemBuilder: (context, index) {
++                    final item = visible[index];
++                    return ListTile(
++                      title: Text(item.className),
++                      subtitle: Text('${item.tag} 路 ${item.date.year}-${item.date.month.toString().padLeft(2, '0')}-${item.date.day.toString().padLeft(2, '0')}'),
++                    );
++                  },
++                ),
++        ),
++      ],
+     );
+   }
+ }
