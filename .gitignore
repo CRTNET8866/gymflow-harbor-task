@@ -6,5 +6,5 @@
 **/.flutter-plugins*
 **/.packages
 work/
-**/test/src/
-**/test/_verify/
+**/test/src/test_helpers.dart
+# baseline test helper is tracked explicitly
